@@ -30,10 +30,16 @@ RUN dnf install -y \
     bison \
     texinfo \
     git \
+    createrepo_c \
+    curl \
+    unzip \
     && dnf clean all && \
     rpmdev-setuptree
     
-COPY scripts/rebuild-repository-metadata.sh /usr/local/sbin/mewl-rebuild-repository-metadata\nRUN chmod 0755 /usr/local/sbin/mewl-rebuild-repository-metadata\n\n# Set the working directory
+COPY scripts/rebuild-repository-metadata.sh /usr/local/sbin/mewl-rebuild-repository-metadata
+RUN chmod 0755 /usr/local/sbin/mewl-rebuild-repository-metadata
+
+# Set the working directory
 WORKDIR /root/rpmbuild
 
 # Create a volume for RPMS
