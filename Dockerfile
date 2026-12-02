@@ -33,7 +33,7 @@ RUN dnf install -y \
     && dnf clean all && \
     rpmdev-setuptree
     
-# Set the working directory
+COPY scripts/rebuild-repository-metadata.sh /usr/local/sbin/mewl-rebuild-repository-metadata\nRUN chmod 0755 /usr/local/sbin/mewl-rebuild-repository-metadata\n\n# Set the working directory
 WORKDIR /root/rpmbuild
 
 # Create a volume for RPMS
