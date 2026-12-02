@@ -31,7 +31,7 @@ RUN dnf install -y \
     texinfo \
     git \
     createrepo_c \
-    curl \
+    curl-minimal \
     unzip \
     && dnf clean all && \
     rpmdev-setuptree
